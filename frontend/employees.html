@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employees | LeaveFlow</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/dashboard.css" rel="stylesheet">
+  <link href="css/components.css" rel="stylesheet">
+  <link href="css/animations.css" rel="stylesheet">
+  <link href="css/responsive.css" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body id="employeesDirectoryPage">
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <header id="appNavbar" class="top-navbar"></header>
+
+      <main class="page-body">
+        <div class="page-header animate-in">
+          <div>
+            <h1 class="page-title">Employees</h1>
+            <p class="page-subtitle">Browse employee profiles, departments, and leave balances.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <input type="text" id="empSearch" class="saas-input" style="width:220px;" placeholder="Search employees...">
+            <select id="deptFilter" class="saas-select" style="width:180px;">
+              <option value="">All Departments</option>
+            </select>
+            <button id="openAddEmpBtn" class="btn-saas btn-saas-primary">
+              <i data-lucide="user-plus" style="width:16px;height:16px;"></i> Add Employee
+            </button>
+          </div>
+        </div>
+
+        <!-- Add Employee Modal -->
+        <div id="addEmployeeModal" class="saas-modal-backdrop d-none">
+          <div class="saas-modal">
+            <div class="saas-modal-header">
+              <h3 style="font-size:1rem;font-weight:700;">Add New Employee</h3>
+              <button type="button" id="closeAddEmpBtn" class="icon-btn" style="width:30px;height:30px;"><i data-lucide="x" style="width:16px;height:16px;"></i></button>
+            </div>
+            <form id="addEmployeeForm">
+              <div class="saas-modal-body" style="display:flex;flex-direction:column;gap:14px;">
+                <div>
+                  <label style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:4px;">Full Name</label>
+                  <input type="text" id="newEmpName" class="saas-input" required>
+                </div>
+                <div>
+                  <label style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:4px;">Work Email</label>
+                  <input type="email" id="newEmpEmail" class="saas-input" required>
+                </div>
+                <div>
+                  <label style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:4px;">Department</label>
+                  <input type="text" id="newEmpDept" class="saas-input" value="Engineering" required>
+                </div>
+                <div>
+                  <label style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:4px;">Designation</label>
+                  <input type="text" id="newEmpDesignation" class="saas-input" value="Software Engineer" required>
+                </div>
+                <div>
+                  <label style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:4px;">Login Password</label>
+                  <div style="position:relative;">
+                    <input type="password" id="newEmpPassword" class="saas-input" value="demo123" required minlength="4" style="padding-right:40px;">
+                    <button type="button" onclick="const i=document.getElementById('newEmpPassword');i.type=i.type==='password'?'text':'password';" aria-label="Toggle password visibility" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer;">
+                      <i data-lucide="eye" style="width:16px;height:16px;"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="saas-modal-footer">
+                <button type="button" id="cancelAddEmpBtn" class="btn-saas btn-saas-secondary">Cancel</button>
+                <button type="submit" class="btn-saas btn-saas-primary">Save Employee</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div id="employeeCardsGrid" class="employee-grid animate-in">
+          <div class="skeleton" style="height:170px;"></div>
+          <div class="skeleton" style="height:170px;"></div>
+          <div class="skeleton" style="height:170px;"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/employees.js"></script>
+</body>
+</html>

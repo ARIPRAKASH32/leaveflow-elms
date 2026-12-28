@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Dashboard | LeaveFlow</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/dashboard.css" rel="stylesheet">
+  <link href="css/responsive.css" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body id="employeeDashboardPage">
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <header id="appNavbar" class="top-navbar"></header>
+
+      <main class="page-body">
+        <!-- Botanical Welcome Banner -->
+        <div class="saas-card animate-enter stagger-1" style="padding:26px 28px;margin-bottom:20px;background:linear-gradient(135deg, #FCFAF5 0%, #E6F2E5 100%);border-color:#B7D5B5;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
+          <div style="max-width:520px;">
+            <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#087A45;margin-bottom:6px;">Botanical Workspace</div>
+            <h1 id="welcomeUser" class="page-title" style="font-size:1.65rem;margin-bottom:6px;color:#073D29;">Welcome back</h1>
+            <p style="font-size:0.9rem;color:#475D51;margin-bottom:18px;">Plan your time off, track approval status, and stay aligned with your team's schedule.</p>
+            <a href="apply-leave.html" class="btn-saas btn-saas-primary">
+              Apply Leave <i data-lucide="arrow-right" class="arrow-icon" style="width:16px;height:16px;"></i>
+            </a>
+          </div>
+          <svg width="150" height="110" viewBox="0 0 150 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="15" y="18" width="120" height="82" rx="12" fill="#FFFFFF" stroke="#B7D5B5" stroke-width="2"/>
+            <rect x="15" y="18" width="120" height="24" rx="12" fill="#087A45"/>
+            <circle cx="38" cy="30" r="4" fill="#FCFAF5"/>
+            <circle cx="112" cy="30" r="4" fill="#FCFAF5"/>
+            <rect x="30" y="54" width="22" height="14" rx="4" fill="#E6F4EC"/>
+            <rect x="64" y="54" width="22" height="14" rx="4" fill="#FEF3C7"/>
+            <rect x="98" y="54" width="22" height="14" rx="4" fill="#EDE9FE"/>
+            <rect x="30" y="76" width="56" height="10" rx="4" fill="#F1F4F0"/>
+          </svg>
+        </div>
+
+        <!-- Asymmetrical Hero Grid -->
+        <div class="hero-grid animate-enter stagger-2">
+          <div class="saas-card hero-balance-card">
+            <div>
+              <div class="stat-label" style="font-size:0.85rem;">Available Leave Balance</div>
+              <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px;">
+                <span id="totalLeavesCount" class="stat-value" style="font-size:2.5rem;color:var(--primary);">0</span>
+                <span style="font-size:0.9rem;color:var(--text-muted);font-weight:500;">days remaining</span>
+              </div>
+              <p style="font-size:0.825rem;color:var(--text-secondary);margin:0;">Includes Casual, Sick, and Earned leave allocations for this year.</p>
+            </div>
+            <div class="stat-icon-box" style="width:56px;height:56px;background:var(--primary-soft);color:var(--primary);">
+              <i data-lucide="calendar-check-2" style="width:26px;height:26px;"></i>
+            </div>
+          </div>
+
+          <div class="stat-stack">
+            <div class="saas-card stat-mini-card">
+              <div>
+                <div class="stat-label" style="margin-bottom:2px;">Pending Requests</div>
+                <div id="pendingLeavesCount" class="stat-value" style="font-size:1.35rem;">0</div>
+              </div>
+              <div class="stat-icon-box" style="background:var(--warning-soft);color:var(--warning);">
+                <i data-lucide="clock" style="width:18px;height:18px;"></i>
+              </div>
+            </div>
+
+            <div class="saas-card stat-mini-card">
+              <div>
+                <div class="stat-label" style="margin-bottom:2px;">Approved Leaves</div>
+                <div id="approvedLeavesCount" class="stat-value" style="font-size:1.35rem;">0</div>
+              </div>
+              <div class="stat-icon-box" style="background:var(--success-soft);color:var(--success);">
+                <i data-lucide="check-circle-2" style="width:18px;height:18px;"></i>
+              </div>
+            </div>
+
+            <div class="saas-card stat-mini-card">
+              <div>
+                <div class="stat-label" style="margin-bottom:2px;">Rejected Leaves</div>
+                <div id="rejectedLeavesCount" class="stat-value" style="font-size:1.35rem;">0</div>
+              </div>
+              <div class="stat-icon-box" style="background:var(--danger-soft);color:var(--danger);">
+                <i data-lucide="x-circle" style="width:18px;height:18px;"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upcoming Leaves & Monthly Calendar -->
+        <div class="dashboard-grid animate-enter stagger-3">
+          <div class="saas-card">
+            <div class="card-header-bar">
+              <h2 class="card-title">Upcoming Leaves</h2>
+            </div>
+            <div id="upcomingLeavesList" class="upcoming-list">
+              <div class="skeleton" style="height:52px;"></div>
+              <div class="skeleton" style="height:52px;"></div>
+            </div>
+          </div>
+
+          <div class="saas-card">
+            <div class="card-header-bar">
+              <h2 class="card-title">Monthly Calendar</h2>
+              <span style="font-size:0.78rem;color:var(--text-muted);">Current Month</span>
+            </div>
+            <div class="mini-calendar">
+              <div id="miniCalendarGrid" class="cal-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Applications -->
+        <div class="saas-card animate-enter stagger-4" style="margin-bottom:20px;">
+          <div class="card-header-bar">
+            <h2 class="card-title">Recent Leave Applications</h2>
+            <a href="leave-history.html" style="font-size:0.825rem;font-weight:500;color:var(--primary);">View all</a>
+          </div>
+          <div class="table-wrap">
+            <table class="saas-table">
+              <thead>
+                <tr>
+                  <th>Leave Type</th>
+                  <th>Start Date</th>
+                  <th>End Date</th>
+                  <th>Reason</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recentLeavesBody">
+                <tr><td colspan="5"><div class="skeleton" style="height:24px;"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Bottom Promotional Card -->
+        <div class="saas-card animate-enter stagger-4" style="padding:22px 26px;background:linear-gradient(135deg, #073D29 0%, #087A45 100%);color:#FFFFFF;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+          <div>
+            <h3 style="color:#FFFFFF;font-size:1.2rem;font-weight:700;margin-bottom:4px;">Happy Productive Days!</h3>
+            <p style="color:#D1FAE5;font-size:0.875rem;margin:0;">Stay on top of upcoming holidays and team leave schedules.</p>
+          </div>
+          <a href="leave-calendar.html" class="btn-saas" style="background:#FCFAF5;color:#073D29;font-weight:600;">
+            <i data-lucide="calendar-days" style="width:16px;height:16px;"></i> View Calendar
+          </a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

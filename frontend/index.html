@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | LeaveFlow</title>
+  <link href="css/style.css" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <main style="min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:var(--bg-app);">
+    <!-- Left Brand Panel -->
+    <section class="d-none d-lg-flex" style="background:var(--bg-sidebar);color:#FFFFFF;padding:48px;display:flex;flex-direction:column;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="auth-logo" style="margin:0;"><i data-lucide="calendar-check-2" style="width:22px;height:22px;"></i></div>
+        <div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.25rem;">LeaveFlow</div>
+          <div style="font-size:0.75rem;color:#94A3B8;">Work · Balance · Grow</div>
+        </div>
+      </div>
+
+      <div style="max-width:440px;">
+        <h1 style="color:#FFFFFF;font-size:2.1rem;font-weight:700;line-height:1.2;margin-bottom:16px;">Modern leave tracking for high-performing teams.</h1>
+        <p style="color:#94A3B8;font-size:0.95rem;line-height:1.6;">Streamline time-off requests, team calendars, leave balances, and approval workflows in one unified HR workspace.</p>
+      </div>
+
+      <div style="font-size:0.8rem;color:#64748B;">© 2026 LeaveFlow HR Platform</div>
+    </section>
+
+    <!-- Right Form Panel -->
+    <section style="display:flex;align-items:center;justify-content:center;padding:24px;">
+      <div class="auth-card" style="box-shadow:0 4px 20px rgba(23,36,58,0.05);">
+        <div style="margin-bottom:24px;">
+          <h2 style="font-size:1.35rem;font-weight:700;margin-bottom:4px;">Sign in to LeaveFlow</h2>
+          <p style="font-size:0.875rem;color:var(--text-secondary);margin:0;">Enter your work credentials to continue</p>
+        </div>
+
+        <div id="loginError" class="d-none" style="background:var(--danger-soft);color:#B91C1C;padding:10px 14px;border-radius:8px;font-size:0.825rem;margin-bottom:16px;"></div>
+
+        <form id="loginForm" novalidate>
+          <div style="margin-bottom:16px;">
+            <label for="email" style="display:block;font-size:0.825rem;font-weight:600;margin-bottom:6px;">Work Email</label>
+            <input type="email" class="saas-input" id="email" placeholder="name@company.com" required>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <label for="password" style="font-size:0.825rem;font-weight:600;">Password</label>
+              <a href="forgot-password.html" style="font-size:0.78rem;color:var(--primary);font-weight:500;">Forgot password?</a>
+            </div>
+            <div style="position:relative;">
+              <input type="password" class="saas-input" id="password" placeholder="Enter your password" required minlength="4" style="padding-right:40px;">
+              <button type="button" id="togglePwdBtn" aria-label="Toggle password visibility" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer;">
+                <i data-lucide="eye" style="width:16px;height:16px;"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="loginSubmitBtn" class="btn-saas btn-saas-primary" style="width:100%;padding:11px 16px;">
+            Sign In
+          </button>
+        </form>
+
+        <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--border-color);font-size:0.8rem;color:var(--text-secondary);">
+          <div style="font-weight:600;color:var(--text-main);margin-bottom:8px;">Quick Demo Login</div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-saas btn-saas-secondary" style="flex:1;font-size:0.78rem;padding:8px;" onclick="quickDemoLogin('employee@leaveflow.com', 'demo123')">
+              Employee Demo
+            </button>
+            <button type="button" class="btn-saas btn-saas-secondary" style="flex:1;font-size:0.78rem;padding:8px;" onclick="quickDemoLogin('admin@leaveflow.com', 'demo123')">
+              Admin Demo
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    if (window.lucide) window.lucide.createIcons();
+    const toggleBtn = document.getElementById('togglePwdBtn');
+    const pwdInput = document.getElementById('password');
+    if (toggleBtn && pwdInput) {
+      toggleBtn.addEventListener('click', () => {
+        pwdInput.type = pwdInput.type === 'password' ? 'text' : 'password';
+      });
+    }
+    function quickDemoLogin(email, password) {
+      document.getElementById('email').value = email;
+      document.getElementById('password').value = password;
+      document.getElementById('loginForm').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+    }
+  </script>
+</body>
+</html>

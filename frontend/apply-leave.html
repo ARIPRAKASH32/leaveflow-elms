@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply for Leave | LeaveFlow</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/dashboard.css" rel="stylesheet">
+  <link href="css/responsive.css" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body id="applyLeavePage">
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <header id="appNavbar" class="top-navbar"></header>
+
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Apply for Leave</h1>
+            <p class="page-subtitle">Submit a new time-off request for manager approval.</p>
+          </div>
+        </div>
+
+        <div style="max-width:680px;margin:0 auto;">
+          <div class="saas-card" style="padding:28px;">
+            <form id="applyLeaveForm" novalidate>
+              <input type="hidden" id="leaveType" value="Casual">
+
+              <div style="margin-bottom:22px;">
+                <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:10px;">Select Leave Type</label>
+                <div class="leave-type-grid">
+                  <div class="leave-type-card selected" data-type="Casual">
+                    <i data-lucide="sun" style="width:20px;height:20px;color:var(--primary);"></i>
+                    <div style="font-weight:600;font-size:0.9rem;">Casual Leave</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);">Personal time off</div>
+                  </div>
+                  <div class="leave-type-card" data-type="Sick">
+                    <i data-lucide="heart-pulse" style="width:20px;height:20px;color:var(--danger);"></i>
+                    <div style="font-weight:600;font-size:0.9rem;">Sick Leave</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);">Medical & recovery</div>
+                  </div>
+                  <div class="leave-type-card" data-type="Earned">
+                    <i data-lucide="briefcase" style="width:20px;height:20px;color:var(--success);"></i>
+                    <div style="font-weight:600;font-size:0.9rem;">Earned Leave</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);">Annual vacation</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row g-3" style="margin-bottom:18px;">
+                <div class="col-12 col-md-6">
+                  <label for="startDate" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;">Start Date</label>
+                  <input type="date" id="startDate" class="saas-input" required>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label for="endDate" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;">End Date</label>
+                  <input type="date" id="endDate" class="saas-input" required>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--bg-app);border-radius:10px;margin-bottom:20px;">
+                <span style="font-size:0.85rem;color:var(--text-secondary);font-weight:500;">Calculated Duration</span>
+                <span id="leaveDurationBadge" class="status-badge status-approved">0 days</span>
+              </div>
+
+              <div style="margin-bottom:20px;">
+                <label for="leaveReason" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;">Reason</label>
+                <textarea id="leaveReason" class="saas-textarea" rows="4" placeholder="Briefly explain the reason for your leave..." required minlength="5"></textarea>
+              </div>
+
+              <div style="margin-bottom:24px;">
+                <label for="leaveAttachment" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;">Supporting Document <span style="color:var(--text-muted);font-weight:400;">(Optional)</span></label>
+                <input type="file" id="leaveAttachment" class="saas-input" style="padding:8px 12px;">
+              </div>
+
+              <div style="display:flex;justify-content:flex-end;gap:10px;">
+                <a href="employee-dashboard.html" class="btn-saas btn-saas-secondary">Cancel</a>
+                <button type="submit" id="applyLeaveBtn" class="btn-saas btn-saas-primary">
+                  <i data-lucide="send" style="width:16px;height:16px;"></i> Submit Request
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/leaves.js"></script>
+</body>
+</html>

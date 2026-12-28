@@ -1,0 +1,54 @@
+/* LeaveFlow — Component Styles (Pastel Stat Cards, Employee Cards, Settings) */
+
+.pastel-card-blue {
+  background: linear-gradient(135deg, #EEF2FF 0%, #FFFFFF 100%);
+  border-color: #DCE3FF;
+}
+
+.pastel-card-amber {
+  background: linear-gradient(135deg, #FFF7E6 0%, #FFFFFF 100%);
+  border-color: #FFE7BA;
+}
+
+.pastel-card-mint {
+  background: linear-gradient(135deg, #ECFDF7 0%, #FFFFFF 100%);
+  border-color: #C9F5E6;
+}
+
+.pastel-card-rose {
+  background: linear-gradient(135deg, #FFF0F3 0%, #FFFFFF 100%);
+  border-color: #FFD6DD;
+}
+
+.trend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+
+.employee-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.employee-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.employee-card:hover {
+  transform: translateY(-2px);
+  border-color: #C7D2FE;
+}
+
+.sparkline-svg {
+  width: 72px;
+  height: 28px;
+}

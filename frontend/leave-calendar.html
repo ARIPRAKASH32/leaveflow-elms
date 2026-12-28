@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Leave Calendar | LeaveFlow</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/dashboard.css" rel="stylesheet">
+  <link href="css/components.css" rel="stylesheet">
+  <link href="css/animations.css" rel="stylesheet">
+  <link href="css/responsive.css" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .tc-wrap { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-surface); }
+    .tc-row { display: grid; border-bottom: 1px solid var(--border-color); min-width: max-content; }
+    .tc-row:last-child { border-bottom: none; }
+    .tc-sticky-col { position: sticky; left: 0; background: var(--bg-surface); z-index: 2; border-right: 1px solid var(--border-color); }
+    .tc-header-cell { padding: 14px 16px; font-weight: 600; font-size: 0.8rem; color: var(--text-muted); background: #F8FAF7; display: flex; align-items: center; }
+    .tc-emp-cell { padding: 10px 16px; display: flex; align-items: center; gap: 10px; }
+    .tc-date-cell { padding: 8px 4px; text-align: center; background: #F8FAF7; border-right: 1px solid var(--border-subtle); }
+    .tc-day-name { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; }
+    .tc-day-num { font-size: 0.85rem; font-weight: 600; margin-top: 2px; color: var(--text-main); }
+    .tc-today { background: var(--primary-soft); color: var(--primary); }
+    .tc-weekend { background: rgba(255, 255, 255, 0.02); }
+    .tc-cell { padding: 8px 4px; border-right: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center; min-height: 54px; }
+    .tc-event-pill { width: 100%; padding: 5px 6px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: transform 0.15s ease; }
+    .tc-event-pill:hover { transform: translateY(-1px); }
+    .event-drawer { position: fixed; top: 0; right: -400px; width: 100%; max-width: 380px; height: 100vh; background: var(--bg-surface); border-left: 1px solid var(--border-color); z-index: 2600; box-shadow: -8px 0 30px rgba(0, 0, 0, 0.4); transition: right 0.25s cubic-bezier(0.16, 1, 0.3, 1); display: flex; flex-direction: column; }
+    .event-drawer.open { right: 0; }
+  </style>
+</head>
+<body id="teamCalendarPage">
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+  <div id="drawerBackdrop" class="saas-modal-backdrop d-none" style="z-index:2550;"></div>
+
+  <aside id="eventDrawer" class="event-drawer">
+    <div class="saas-modal-header">
+      <h3 style="font-size:1rem;font-weight:700;">Leave Details</h3>
+      <button id="closeDrawerBtn" class="icon-btn" style="width:30px;height:30px;"><i data-lucide="x" style="width:16px;height:16px;"></i></button>
+    </div>
+    <div id="eventDrawerBody" style="padding:20px;overflow-y:auto;flex:1;"></div>
+  </aside>
+
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <header id="appNavbar" class="top-navbar"></header>
+
+      <main class="page-body">
+        <div class="page-header animate-in">
+          <div>
+            <h1 class="page-title">Team Leave Calendar</h1>
+            <p class="page-subtitle">Schedule visibility across employees, departments, and leave types.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button id="calPrevBtn" class="btn-saas btn-saas-secondary" style="padding:7px 10px;"><i data-lucide="chevron-left" style="width:16px;height:16px;"></i></button>
+            <span id="calRangeLabel" style="font-weight:600;font-size:0.875rem;min-width:150px;text-align:center;">Dec 21 – Jan 3</span>
+            <button id="calNextBtn" class="btn-saas btn-saas-secondary" style="padding:7px 10px;"><i data-lucide="chevron-right" style="width:16px;height:16px;"></i></button>
+            <button id="calTodayBtn" class="btn-saas btn-saas-secondary" style="padding:7px 12px;">Today</button>
+            <select id="calViewRange" class="saas-select" style="width:auto;padding:7px 12px;">
+              <option value="7">Week View</option>
+              <option value="14" selected>2-Week View</option>
+              <option value="30">Month View</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="saas-card animate-in" style="padding:14px 18px;margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <input type="text" id="calSearchInput" class="saas-input" style="max-width:220px;" placeholder="Search employee...">
+          <select id="calDeptFilter" class="saas-select" style="max-width:180px;">
+            <option value="">All Departments</option>
+          </select>
+          <select id="calTypeFilter" class="saas-select" style="max-width:170px;">
+            <option value="">All Leave Types</option>
+            <option value="casual">Casual Leave</option>
+            <option value="sick">Sick Leave</option>
+            <option value="earned">Paid / Earned</option>
+          </select>
+          <button id="calClearFilters" class="btn-saas btn-saas-secondary" style="padding:8px 12px;">Clear Filters</button>
+        </div>
+
+        <!-- Horizontal Scheduling Timeline -->
+        <div id="teamCalendarGrid" class="tc-wrap animate-in">
+          <div style="padding:32px;text-align:center;color:var(--text-muted);">Loading team schedule...</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/team-calendar.js"></script>
+</body>
+</html>

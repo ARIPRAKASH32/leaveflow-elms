@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Holidays | LeaveFlow</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/dashboard.css" rel="stylesheet">
+  <link href="css/components.css" rel="stylesheet">
+  <link href="css/animations.css" rel="stylesheet">
+  <link href="css/responsive.css" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body id="holidaysPage">
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="appNavbar" class="top-navbar"></header>
+      <main class="page-body">
+        <div class="page-header animate-in">
+          <div>
+            <h1 class="page-title">Public Holidays</h1>
+            <p class="page-subtitle">Annual company & public holiday schedule.</p>
+          </div>
+        </div>
+        <div class="saas-card animate-in">
+          <div class="table-wrap">
+            <table class="saas-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Holiday Name</th>
+                  <th>Type</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Jan 1, 2027</td><td style="font-weight:600;">New Year's Day</td><td><span class="status-badge status-approved">Public Holiday</span></td></tr>
+                <tr><td>Jan 26, 2027</td><td style="font-weight:600;">Republic Day</td><td><span class="status-badge status-approved">National Holiday</span></td></tr>
+                <tr><td>May 1, 2027</td><td style="font-weight:600;">International Workers' Day</td><td><span class="status-badge status-approved">Public Holiday</span></td></tr>
+                <tr><td>Dec 25, 2027</td><td style="font-weight:600;">Christmas Day</td><td><span class="status-badge status-approved">Public Holiday</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = requireAuth();
+      if (!user) return;
+      renderAppShell({ activePage: 'holidays', breadcrumb: 'Holidays', role: user.role || 'employee' });
+    });
+  </script>
+</body>
+</html>
