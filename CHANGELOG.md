@@ -4,3 +4,4 @@
 - Iteration 4 (feature/frontend): incremental improvement
 - Iteration 5 (feature/frontend): incremental improvement
 - Iteration 6 (feature/frontend): incremental improvement
+- Iteration 7 (feature/frontend): incremental improvement
