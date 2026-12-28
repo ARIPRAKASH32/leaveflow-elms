@@ -1,1 +1,2 @@
 - Iteration 1 (feature/frontend): incremental improvement
+- Iteration 2 (feature/frontend): incremental improvement
