@@ -59,7 +59,7 @@ def apply_leave():
         conn.commit()
         return jsonify({"message": "Leave request submitted successfully", "id": cursor.lastrowid}), 201
     except Exception as e:
-        return jsonify({"message": "Database error", "error": str(e)}), 500
+        return jsonify({"message": "Internal server error"}), 500
     finally:
         if conn:
             conn.close()
@@ -88,7 +88,7 @@ def get_my_leaves():
             l["end_date"] = str(l["end_date"])
         return jsonify(leaves), 200
     except Exception as e:
-        return jsonify({"message": "Database error", "error": str(e)}), 500
+        return jsonify({"message": "Internal server error"}), 500
     finally:
         if conn:
             conn.close()
@@ -116,7 +116,7 @@ def cancel_leave(leave_id):
         conn.commit()
         return jsonify({"message": "Leave request cancelled"}), 200
     except Exception as e:
-        return jsonify({"message": "Database error", "error": str(e)}), 500
+        return jsonify({"message": "Internal server error"}), 500
     finally:
         if conn:
             conn.close()

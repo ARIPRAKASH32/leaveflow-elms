@@ -55,7 +55,7 @@ def get_dashboard():
             "recent_leaves": recent_leaves,
         }), 200
     except Exception as e:
-        return jsonify({"message": "Database error", "error": str(e)}), 500
+        return jsonify({"message": "Internal server error"}), 500
     finally:
         if conn:
             conn.close()
@@ -81,7 +81,7 @@ def get_profile():
         user["joined_date"] = str(user["joining_date"])
         return jsonify(user), 200
     except Exception as e:
-        return jsonify({"message": "Database error", "error": str(e)}), 500
+        return jsonify({"message": "Internal server error"}), 500
     finally:
         if conn:
             conn.close()
