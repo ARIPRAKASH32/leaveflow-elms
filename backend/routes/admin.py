@@ -50,7 +50,7 @@ def get_all_leaves():
             l["end_date"] = str(l["end_date"])
         return jsonify(leaves), 200
     except Exception as e:
-        return jsonify({"message": "Database error", "error": str(e)}), 500
+        return jsonify({"message": "Internal server error"}), 500
     finally:
         if conn:
             conn.close()
@@ -98,7 +98,7 @@ def update_leave_status(leave_id):
         conn.commit()
         return jsonify({"message": f"Leave request {new_status}"}), 200
     except Exception as e:
-        return jsonify({"message": "Database error", "error": str(e)}), 500
+        return jsonify({"message": "Internal server error"}), 500
     finally:
         if conn:
             conn.close()
@@ -125,7 +125,7 @@ def get_all_employees():
             emp["joining_date"] = str(emp["joining_date"])
         return jsonify(employees), 200
     except Exception as e:
-        return jsonify({"message": "Database error", "error": str(e)}), 500
+        return jsonify({"message": "Internal server error"}), 500
     finally:
         if conn:
             conn.close()
@@ -161,7 +161,7 @@ def add_employee():
         conn.commit()
         return jsonify({"message": "Employee added successfully", "id": new_id}), 201
     except Exception as e:
-        return jsonify({"message": "Database error", "error": str(e)}), 500
+        return jsonify({"message": "Internal server error"}), 500
     finally:
         if conn:
             conn.close()
