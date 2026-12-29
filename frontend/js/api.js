@@ -6,30 +6,35 @@
 const API_BASE_URL = window.API_BASE_URL || 'http://127.0.0.1:5001';
 
 /**
- * Retrieve stored auth token.
+ * Retrieve CSRF token from cookie.
  */
-function getAuthToken() {
-  return localStorage.getItem('elms_token');
+function getCsrfToken() {
+  const match = document.cookie.match(/(?:^|;\s*)csrf_token=([^;]+)/);
+  return match ? decodeURIComponent(match[1]) : '';
 }
 
 /**
- * Core Fetch wrapper with JSON handling, auth header, and error parsing.
+ * Core Fetch wrapper with JSON handling, credentials, CSRF header, and error parsing.
  * @param {string} endpoint - API path starting with /api/...
  * @param {object} options - Fetch options
  * @returns {Promise<any>}
  */
 async function apiRequest(endpoint, options = {}) {
   const url = `${API_BASE_URL}${endpoint}`;
-  const token = getAuthToken();
+  const method = (options.method || 'GET').toUpperCase();
+  const csrfToken = getCsrfToken();
 
   const headers = {
     'Content-Type': 'application/json',
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...(['POST', 'PUT', 'PATCH', 'DELETE'].includes(method) && csrfToken
+      ? { 'X-CSRF-Token': csrfToken }
+      : {}),
     ...(options.headers || {}),
   };
 
   const config = {
     ...options,
+    credentials: 'include',
     headers,
   };
 
